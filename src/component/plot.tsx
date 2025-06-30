@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { data } from "../data/data.json";
 
 const D3CanvasChart = () => {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -82,7 +82,14 @@ const D3CanvasChart = () => {
     ctx.stroke();
   }, []);
 
-  return <canvas ref={canvasRef} width={500} height={800} style={{ border: "1px solid black" }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      width={500}
+      height={800}
+      style={{ border: "1px solid black" }}
+    />
+  );
 };
 
 export default D3CanvasChart;
